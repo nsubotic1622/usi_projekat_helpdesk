@@ -18,3 +18,10 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+
+Route::resource('categories', App\Http\Controllers\CategoryController::class);
+
+Route::resource('tickets', App\Http\Controllers\TicketController::class);
+
+Route::resource('comments', App\Http\Controllers\CommentController::class);

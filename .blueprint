@@ -1,0 +1,51 @@
+created:
+    - app/Http/Controllers/CategoryController.php
+    - app/Http/Controllers/TicketController.php
+    - app/Http/Controllers/CommentController.php
+    - app/Http/Controllers/Api/TicketController.php
+    - database/factories/CategoryFactory.php
+    - database/factories/TicketFactory.php
+    - database/factories/CommentFactory.php
+    - database/migrations/2026_12_28_123343_create_categories_table.php
+    - database/migrations/2026_12_28_123344_create_tickets_table.php
+    - database/migrations/2026_12_28_123345_create_comments_table.php
+    - app/Models/Category.php
+    - app/Models/Ticket.php
+    - app/Models/Comment.php
+    - database/seeders/CategorySeeder.php
+    - database/seeders/TicketSeeder.php
+    - database/seeders/CommentSeeder.php
+    - tests/Feature/Http/Controllers/CategoryControllerTest.php
+    - tests/Feature/Http/Controllers/TicketControllerTest.php
+    - tests/Feature/Http/Controllers/CommentControllerTest.php
+    - tests/Feature/Http/Controllers/Api/TicketControllerTest.php
+    - app/Http/Requests/CategoryStoreRequest.php
+    - app/Http/Requests/CategoryUpdateRequest.php
+    - app/Http/Requests/TicketStoreRequest.php
+    - app/Http/Requests/TicketUpdateRequest.php
+    - app/Http/Requests/CommentStoreRequest.php
+    - app/Http/Requests/CommentUpdateRequest.php
+    - app/Http/Requests/Api/TicketStoreRequest.php
+    - app/Http/Requests/Api/TicketUpdateRequest.php
+    - app/Http/Resources/Api/TicketCollection.php
+    - app/Http/Resources/Api/TicketResource.php
+    - resources/views/category/index.blade.php
+    - resources/views/category/create.blade.php
+    - resources/views/category/show.blade.php
+    - resources/views/category/edit.blade.php
+    - resources/views/ticket/index.blade.php
+    - resources/views/ticket/create.blade.php
+    - resources/views/ticket/show.blade.php
+    - resources/views/ticket/edit.blade.php
+    - resources/views/comment/index.blade.php
+    - resources/views/comment/create.blade.php
+    - resources/views/comment/show.blade.php
+    - resources/views/comment/edit.blade.php
+updated:
+    - routes/api.php
+    - routes/web.php
+models:
+    User: { name: string, email: string, email_verified_at: 'datetime nullable', password: string, remember_token: 'string nullable' }
+    Category: { name: 'string:100', relationships: { hasMany: Ticket } }
+    Ticket: { title: 'string:150', description: text, status: 'enum:new,assigned,in_progress,resolved,closed default:new', category_id: 'id foreign', user_id: 'id foreign', technician_id: 'id:user nullable', resolved_at: 'timestamp nullable', relationships: { hasMany: Comment } }
+    Comment: { ticket_id: 'id foreign', user_id: 'id foreign', body: text }

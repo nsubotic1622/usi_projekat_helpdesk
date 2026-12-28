@@ -1,0 +1,31 @@
+models:
+  Category:
+    name: string:100
+    relationships:
+      hasMany: Ticket
+  Ticket:
+    title: string:150
+    description: text
+    status: enum:new,assigned,in_progress,resolved,closed default:new
+    category_id: id foreign
+    user_id: id foreign
+    technician_id: id:user nullable
+    resolved_at: timestamp nullable
+    relationships:
+      hasMany: Comment
+  Comment:
+    ticket_id: id foreign
+    user_id: id foreign
+    body: text
+
+controllers:
+  Category:
+    resource: web
+  Ticket:
+    resource: web
+  Comment:
+    resource: web
+  Api\Ticket:
+    resource: api
+
+seeders: Category, Ticket, Comment
