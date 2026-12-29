@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class TicketController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $tickets = Ticket::all();
 
@@ -20,35 +20,38 @@ class TicketController extends Controller
         ]);
     }
 
-    public function create(Request $request): Response
+    public function create(Request $request)
     {
         return view('ticket.create');
     }
 
-    public function store(TicketStoreRequest $request): Response
+    public function store(TicketStoreRequest $request)
     {
-        $ticket = Ticket::create($request->validated());
+        $podaci = $request->validated();
+        $podaci['status'] = 'new';
+        $podaci['user_id'] = $request->user()->id;
 
-        $request->session()->flash('ticket.id', $ticket->id);
+        $tiket = Ticket::create($podaci);
 
-        return redirect()->route('tickets.index');
+        return redirect()->route('tickets.show', $tiket)
+            ->with('success', 'Kvar je uspešno prijavljen.');
     }
 
-    public function show(Request $request, Ticket $ticket): Response
+    public function show(Request $request, Ticket $ticket)
     {
         return view('ticket.show', [
             'ticket' => $ticket,
         ]);
     }
 
-    public function edit(Request $request, Ticket $ticket): Response
+    public function edit(Request $request, Ticket $ticket)
     {
         return view('ticket.edit', [
             'ticket' => $ticket,
         ]);
     }
 
-    public function update(TicketUpdateRequest $request, Ticket $ticket): Response
+    public function update(TicketUpdateRequest $request, Ticket $ticket)
     {
         $ticket->update($request->validated());
 
@@ -57,7 +60,7 @@ class TicketController extends Controller
         return redirect()->route('tickets.index');
     }
 
-    public function destroy(Request $request, Ticket $ticket): Response
+    public function destroy(Request $request, Ticket $ticket)
     {
         $ticket->delete();
 

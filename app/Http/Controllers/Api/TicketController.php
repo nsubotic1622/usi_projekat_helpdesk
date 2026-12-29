@@ -15,33 +15,33 @@ use Illuminate\View\View;
 
 class TicketController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $tickets = Ticket::all();
 
         return new TicketCollection($tickets);
     }
 
-    public function store(TicketStoreRequest $request): Response
+    public function store(TicketStoreRequest $request)
     {
         $ticket = Ticket::create($request->validated());
 
         return new TicketResource($ticket);
     }
 
-    public function show(Request $request, Ticket $ticket): Response
+    public function show(Request $request, Ticket $ticket)
     {
         return new TicketResource($ticket);
     }
 
-    public function update(TicketUpdateRequest $request, Ticket $ticket): Response
+    public function update(TicketUpdateRequest $request, Ticket $ticket)
     {
         $ticket->update($request->validated());
 
         return new TicketResource($ticket);
     }
 
-    public function destroy(Request $request, Ticket $ticket): Response
+    public function destroy(Request $request, Ticket $ticket)
     {
         $ticket->delete();
 

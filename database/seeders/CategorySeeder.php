@@ -12,6 +12,8 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        Category::factory()->count(5)->create();
+        foreach (['Računar', 'Štampač', 'Mreža', 'Softver', 'Ostalo'] as $name) {
+            Category::create(['name' => $name]);
+        }
     }
 }

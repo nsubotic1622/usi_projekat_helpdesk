@@ -22,11 +22,7 @@ class TicketStoreRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:150'],
             'description' => ['required', 'string'],
-            'status' => ['required', 'in:new,assigned,in_progress,resolved,closed'],
             'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'user_id' => ['required', 'integer', 'exists:users,id'],
-            'technician_id' => ['nullable', 'integer', 'exists:users,id'],
-            'resolved_at' => ['nullable'],
         ];
     }
 }

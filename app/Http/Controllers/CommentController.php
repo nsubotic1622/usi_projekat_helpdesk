@@ -11,7 +11,7 @@ use Illuminate\View\View;
 
 class CommentController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $comments = Comment::all();
 
@@ -20,12 +20,12 @@ class CommentController extends Controller
         ]);
     }
 
-    public function create(Request $request): Response
+    public function create(Request $request)
     {
         return view('comment.create');
     }
 
-    public function store(CommentStoreRequest $request): Response
+    public function store(CommentStoreRequest $request)
     {
         $comment = Comment::create($request->validated());
 
@@ -34,21 +34,21 @@ class CommentController extends Controller
         return redirect()->route('comments.index');
     }
 
-    public function show(Request $request, Comment $comment): Response
+    public function show(Request $request, Comment $comment)
     {
         return view('comment.show', [
             'comment' => $comment,
         ]);
     }
 
-    public function edit(Request $request, Comment $comment): Response
+    public function edit(Request $request, Comment $comment)
     {
         return view('comment.edit', [
             'comment' => $comment,
         ]);
     }
 
-    public function update(CommentUpdateRequest $request, Comment $comment): Response
+    public function update(CommentUpdateRequest $request, Comment $comment)
     {
         $comment->update($request->validated());
 
@@ -57,7 +57,7 @@ class CommentController extends Controller
         return redirect()->route('comments.index');
     }
 
-    public function destroy(Request $request, Comment $comment): Response
+    public function destroy(Request $request, Comment $comment)
     {
         $comment->delete();
 
