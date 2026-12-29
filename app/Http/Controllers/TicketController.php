@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Http\Requests\TicketStoreRequest;
 use App\Http\Requests\TicketUpdateRequest;
 use App\Models\Ticket;
@@ -9,20 +10,25 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+
+
 class TicketController extends Controller
 {
     public function index(Request $request)
     {
-        $tickets = Ticket::all();
+        $korisnik = $request->user();
 
-        return view('ticket.index', [
-            'tickets' => $tickets,
-        ]);
+        $tiketi = Ticket::with('category')
+            ->when($korisnik->role === 'employee', fn ($upit) => $upit->where('user_id', $korisnik->id))
+            ->latest()
+            ->get();
+
+        return view('ticket.index', ['tiketi' => $tiketi]);
     }
 
     public function create(Request $request)
     {
-        return view('ticket.create');
+        return view('ticket.create', ['kategorije' => Category::all()]);
     }
 
     public function store(TicketStoreRequest $request)
