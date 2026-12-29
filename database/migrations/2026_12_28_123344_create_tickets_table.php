@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->string('title', 150);
             $table->text('description');
-            $table->enum('status', ["new","assigned","in_progress","resolved","closed"])->default('new');
+            $table->enum('status', ['new', 'assigned', 'in_progress', 'resolved', 'closed'])->default('new');
             $table->foreignId('category_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->foreignId('technician_id')->nullable();

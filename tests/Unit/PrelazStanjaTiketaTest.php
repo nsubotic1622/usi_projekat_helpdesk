@@ -9,7 +9,7 @@ class PrelazStanjaTiketaTest extends TestCase
 {
     public function test_novi_tiket_moze_da_bude_dodeljen(): void
     {
-        $tiket = new Ticket();
+        $tiket = new Ticket;
         $tiket->status = 'new';
 
         $this->assertTrue($tiket->mozeDaPrelaziU('assigned'), 'Novi tiket treba da može da se dodeli.');
@@ -17,7 +17,7 @@ class PrelazStanjaTiketaTest extends TestCase
 
     public function test_novi_tiket_ne_moze_direktno_da_bude_zatvoren(): void
     {
-        $tiket = new Ticket();
+        $tiket = new Ticket;
         $tiket->status = 'new';
 
         $this->assertFalse($tiket->mozeDaPrelaziU('closed'), 'Novi tiket ne sme direktno u stanje closed.');
@@ -25,7 +25,7 @@ class PrelazStanjaTiketaTest extends TestCase
 
     public function test_resen_tiket_moze_da_bude_zatvoren_ili_ponovo_otvoren(): void
     {
-        $tiket = new Ticket();
+        $tiket = new Ticket;
         $tiket->status = 'resolved';
 
         $this->assertTrue($tiket->mozeDaPrelaziU('closed'), 'Rešen tiket treba da može da se zatvori.');
@@ -34,7 +34,7 @@ class PrelazStanjaTiketaTest extends TestCase
 
     public function test_zatvoren_tiket_nema_dozvoljenih_prelaza(): void
     {
-        $tiket = new Ticket();
+        $tiket = new Ticket;
         $tiket->status = 'closed';
 
         foreach (['new', 'assigned', 'in_progress', 'resolved'] as $stanje) {

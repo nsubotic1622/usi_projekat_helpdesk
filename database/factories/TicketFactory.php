@@ -16,7 +16,7 @@ class TicketFactory extends Factory
         return [
             'title' => fake()->sentence(4),
             'description' => fake()->text(),
-            'status' => fake()->randomElement(["new","assigned","in_progress","resolved","closed"]),
+            'status' => fake()->randomElement(['new', 'assigned', 'in_progress', 'resolved', 'closed']),
             'category_id' => Category::factory(),
             'user_id' => User::factory(),
             'technician_id' => User::factory(),

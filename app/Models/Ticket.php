@@ -63,16 +63,15 @@ class Ticket extends Model
     }
 
     public const DOZVOLJENI_PRELAZI = [
-        'new'         => ['assigned'],
-        'assigned'    => ['in_progress', 'new'],
+        'new' => ['assigned'],
+        'assigned' => ['in_progress', 'new'],
         'in_progress' => ['resolved', 'new'],
-        'resolved'    => ['closed', 'in_progress'],
-        'closed'      => [],
+        'resolved' => ['closed', 'in_progress'],
+        'closed' => [],
     ];
 
     public function mozeDaPrelaziU(string $novoStanje): bool
     {
         return in_array($novoStanje, self::DOZVOLJENI_PRELAZI[$this->status] ?? [], true);
     }
-
 }

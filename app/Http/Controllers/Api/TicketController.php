@@ -8,10 +8,7 @@ use App\Http\Requests\Api\TicketUpdateRequest;
 use App\Http\Resources\Api\TicketCollection;
 use App\Http\Resources\Api\TicketResource;
 use App\Models\Ticket;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\View\View;
 
 class TicketController extends Controller
 {
