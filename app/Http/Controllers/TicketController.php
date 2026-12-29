@@ -6,7 +6,9 @@ use App\Http\Requests\TicketStoreRequest;
 use App\Http\Requests\TicketUpdateRequest;
 use App\Models\Category;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TicketController extends Controller
 {
@@ -43,6 +45,7 @@ class TicketController extends Controller
     {
         return view('ticket.show', [
             'ticket' => $ticket,
+            'tehnicari' => User::where('role', 'technician')->get(),
         ]);
     }
 
@@ -67,5 +70,42 @@ class TicketController extends Controller
         $ticket->delete();
 
         return redirect()->route('tickets.index');
+    }
+
+    public function dodeli(Request $request, Ticket $ticket)
+    {
+        abort_unless($request->user()->role === 'admin', 403);
+        abort_unless($ticket->mozeDaPrelaziU('assigned'), 422);
+
+        $podaci = $request->validate([
+            'technician_id' => ['required', 'integer', Rule::exists('users', 'id')->where('role', 'technician')],
+        ]);
+
+        $ticket->update(['technician_id' => $podaci['technician_id'], 'status' => 'assigned']);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Tiket je dodeljen tehničaru.');
+    }
+
+    public function zapocni(Request $request, Ticket $ticket)
+    {
+        abort_unless($request->user()->id === $ticket->technician_id, 403);
+        abort_unless($ticket->mozeDaPrelaziU('in_progress'), 422);
+
+        $ticket->update(['status' => 'in_progress']);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Rad na tiketu je započet.');
+    }
+
+    public function resi(Request $request, Ticket $ticket)
+    {
+        abort_unless($request->user()->id === $ticket->technician_id, 403);
+        abort_unless($ticket->mozeDaPrelaziU('resolved'), 422);
+
+        $ticket->update(['status' => 'resolved', 'resolved_at' => now()]);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Tiket je označen kao rešen.');
     }
 }

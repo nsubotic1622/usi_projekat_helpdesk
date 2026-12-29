@@ -22,8 +22,12 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-Route::resource('categories', CategoryController::class);
+Route::middleware('auth')->group(function () {
+    Route::post('tickets/{ticket}/dodela', [TicketController::class, 'dodeli'])->name('tickets.dodeli');
+    Route::post('tickets/{ticket}/zapocni', [TicketController::class, 'zapocni'])->name('tickets.zapocni');
+    Route::post('tickets/{ticket}/resi', [TicketController::class, 'resi'])->name('tickets.resi');
 
-Route::resource('tickets', TicketController::class);
-
-Route::resource('comments', CommentController::class);
+    Route::resource('categories', CategoryController::class);
+    Route::resource('tickets', TicketController::class);
+    Route::resource('comments', CommentController::class);
+});

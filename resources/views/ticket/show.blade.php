@@ -14,6 +14,34 @@
                 <p><span class="font-medium">Status:</span> {{ $ticket->status }}</p>
                 <p><span class="font-medium">Kategorija:</span> {{ $ticket->category->name }}</p>
                 <p class="whitespace-pre-line">{{ $ticket->description }}</p>
+                @php $korisnik = auth()->user(); @endphp
+
+                @if ($korisnik->role === 'admin' && $ticket->status === 'new')
+                    <form method="POST" action="{{ route('tickets.dodeli', $ticket) }}" class="flex items-center gap-2">
+                        @csrf
+                        <select name="technician_id" class="border-gray-300 rounded-md shadow-sm" required>
+                            <option value="">Izaberi tehničara</option>
+                            @foreach ($tehnicari as $tehnicar)
+                                <option value="{{ $tehnicar->id }}">{{ $tehnicar->name }}</option>
+                            @endforeach
+                        </select>
+                        <x-primary-button>Dodeli</x-primary-button>
+                    </form>
+                @endif
+
+                @if ($korisnik->id === $ticket->technician_id && $ticket->status === 'assigned')
+                    <form method="POST" action="{{ route('tickets.zapocni', $ticket) }}">
+                        @csrf
+                        <x-primary-button>Započni rad</x-primary-button>
+                    </form>
+                @endif
+
+                @if ($korisnik->id === $ticket->technician_id && $ticket->status === 'in_progress')
+                    <form method="POST" action="{{ route('tickets.resi', $ticket) }}">
+                        @csrf
+                        <x-primary-button>Označi kao rešen</x-primary-button>
+                    </form>
+                @endif
                 <a href="{{ route('tickets.index') }}" class="text-sm text-gray-600 underline">Nazad na listu</a>
             </div>
         </div>
