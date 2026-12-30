@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -83,9 +84,10 @@ class UserController extends Controller
             return redirect()->route('users.index')->with('greska', 'Ne možeš da obrišeš sopstveni nalog.');
         }
 
-        $imaTikete = Ticket::where('user_id', $user->id)->orWhere('technician_id', $user->id)->exists();
-        if ($imaTikete) {
-            return redirect()->route('users.index')->with('greska', 'Korisnik ima povezane tikete i ne može da se obriše.');
+        $imaPovezanePodatke = Ticket::where('user_id', $user->id)->orWhere('technician_id', $user->id)->exists()
+            || Comment::where('user_id', $user->id)->exists();
+        if ($imaPovezanePodatke) {
+            return redirect()->route('users.index')->with('greska', 'Korisnik ima povezane tikete ili komentare i ne može da se obriše.');
         }
 
         $user->delete();

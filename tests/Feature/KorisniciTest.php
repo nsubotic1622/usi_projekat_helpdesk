@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Comment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -41,5 +42,16 @@ class KorisniciTest extends TestCase
 
         $odgovor->assertRedirect(route('users.index'));
         $this->assertDatabaseHas('users', ['email' => 'novi@test.com', 'role' => 'technician']);
+    }
+
+    public function test_korisnik_sa_komentarom_ne_moze_da_se_obrise(): void
+    {
+        $administrator = User::factory()->create(['role' => 'admin']);
+        $komentar = Comment::factory()->create();
+
+        $odgovor = $this->actingAs($administrator)->delete(route('users.destroy', $komentar->user_id));
+
+        $odgovor->assertRedirect(route('users.index'));
+        $this->assertDatabaseHas('users', ['id' => $komentar->user_id]);
     }
 }
