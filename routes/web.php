@@ -15,6 +15,7 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    // Breeze rute
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -23,6 +24,12 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/auth.php';
 
 Route::middleware('auth')->group(function () {
+
+    // UC3 RUTE
+    Route::post('tickets/{ticket}/potvrdi', [TicketController::class, 'potvrdi'])->name('tickets.potvrdi');
+    Route::post('tickets/{ticket}/vrati', [TicketController::class, 'vrati'])->name('tickets.vrati');
+
+    // UC2 RUTE
     Route::post('tickets/{ticket}/dodela', [TicketController::class, 'dodeli'])->name('tickets.dodeli');
     Route::post('tickets/{ticket}/zapocni', [TicketController::class, 'zapocni'])->name('tickets.zapocni');
     Route::post('tickets/{ticket}/resi', [TicketController::class, 'resi'])->name('tickets.resi');

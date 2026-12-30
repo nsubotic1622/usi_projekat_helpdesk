@@ -42,6 +42,18 @@
                         <x-primary-button>Označi kao rešen</x-primary-button>
                     </form>
                 @endif
+                @if ($korisnik->id === $ticket->user_id && $ticket->status === 'resolved')
+                    <div class="flex items-center gap-2">
+                        <form method="POST" action="{{ route('tickets.potvrdi', $ticket) }}">
+                            @csrf
+                            <x-primary-button>Potvrdi rešenje</x-primary-button>
+                        </form>
+                        <form method="POST" action="{{ route('tickets.vrati', $ticket) }}">
+                            @csrf
+                            <x-primary-button>Vrati tehničaru</x-primary-button>
+                        </form>
+                    </div>
+                @endif
                 <a href="{{ route('tickets.index') }}" class="text-sm text-gray-600 underline">Nazad na listu</a>
             </div>
         </div>

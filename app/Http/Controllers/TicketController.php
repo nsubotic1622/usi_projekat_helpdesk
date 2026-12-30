@@ -108,4 +108,26 @@ class TicketController extends Controller
         return redirect()->route('tickets.show', $ticket)
             ->with('success', 'Tiket je označen kao rešen.');
     }
+
+    public function potvrdi(Request $request, Ticket $ticket)
+    {
+        abort_unless($request->user()->id === $ticket->user_id, 403);
+        abort_unless($ticket->mozeDaPrelaziU('closed'), 422);
+
+        $ticket->update(['status' => 'closed']);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Rešenje je potvrđeno, tiket je zatvoren.');
+    }
+
+    public function vrati(Request $request, Ticket $ticket)
+    {
+        abort_unless($request->user()->id === $ticket->user_id, 403);
+        abort_unless($ticket->status === 'resolved', 422);
+
+        $ticket->update(['status' => 'in_progress', 'resolved_at' => null]);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Tiket je vraćen tehničaru na dalji rad.');
+    }
 }
